@@ -1,0 +1,50 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using System;
+
+public interface IPrototype
+{
+    IPrototype ShallowClone();
+    IPrototype DeepClone();
+}
+
+public class Enemy: IPrototype
+{
+    public int Damage;
+    public string Message;
+    public string Name;
+
+    public Enemy(int dmg, string msg, string name)
+    {
+        this.Damage = dmg;
+        this.Message = msg;
+        this.Name = name;
+    }
+
+
+    public void Print()
+    {
+        Debug.LogFormat($"{Message}! {Name} can hit for {Damage} HP.");
+    }
+
+    public IPrototype ShallowClone()
+    {
+        IPrototype newPrototype = null;
+
+        try
+        {
+            newPrototype = (IPrototype) this.MemberwiseClone();
+        }
+        catch (Exception e)
+        {
+            Debug.LogError($"Error Cloning: {e}");
+        }
+
+        return newPrototype;
+    }
+    public IPrototype DeepClone()
+    {
+        return this;
+    }
+}
